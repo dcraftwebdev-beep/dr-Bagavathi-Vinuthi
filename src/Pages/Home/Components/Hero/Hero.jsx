@@ -15,7 +15,7 @@ export default function Hero() {
         <img
           className={styles.photo}
           src="/images/hero-doctor-2400.webp"
-          srcSet="/images/hero-doctor-1000.webp 1000w, /images/hero-doctor-2400.webp 2400w"
+          srcSet="/images/hero-doctor-800.webp 800w, /images/hero-doctor-1000.webp 1000w, /images/hero-doctor-2400.webp 2400w"
           sizes="100vw"
           width="2409"
           height="869"

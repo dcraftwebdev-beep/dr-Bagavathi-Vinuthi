@@ -25,7 +25,7 @@ export default function About() {
         text={aboutPage.philosophy[0]}
         image={{
           src: '/images/about-banner-2400.webp',
-          srcSet: '/images/about-banner-1000.webp 1000w, /images/about-banner-2400.webp 2310w',
+          srcSet: '/images/about-banner-800.webp 800w, /images/about-banner-1000.webp 1000w, /images/about-banner-2400.webp 2310w',
           width: 2310,
           height: 869,
           alt: 'Doctor in a white coat with a stethoscope smiling with arms crossed against a blue sky',

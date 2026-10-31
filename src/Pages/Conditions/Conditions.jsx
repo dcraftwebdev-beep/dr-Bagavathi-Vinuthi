@@ -18,7 +18,7 @@ export default function Conditions() {
         text="Learn what common urinary symptoms can mean, how they are assessed and what treatment can look like."
         image={{
           src: '/images/banner-conditions-2000.webp',
-          srcSet: '/images/banner-conditions-1000.webp 1000w, /images/banner-conditions-2000.webp 2000w',
+          srcSet: '/images/banner-conditions-800.webp 800w, /images/banner-conditions-1000.webp 1000w, /images/banner-conditions-2000.webp 2000w',
           width: 2000,
           height: 750,
           alt: 'Couple looking concerned while thinking about urinary health',

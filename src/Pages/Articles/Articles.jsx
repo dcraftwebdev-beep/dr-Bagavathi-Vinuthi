@@ -13,7 +13,7 @@ export default function Articles() {
       <PageHeader label="Urology insights" title="Understanding Your Urinary Health" text={insights.text}
         image={{
           src: '/images/banner-articles-2000.webp',
-          srcSet: '/images/banner-articles-1000.webp 1000w, /images/banner-articles-2000.webp 1672w',
+          srcSet: '/images/banner-articles-800.webp 800w, /images/banner-articles-1000.webp 1000w, /images/banner-articles-2000.webp 1672w',
           width: 1672,
           height: 941,
           alt: 'Smiling couple standing together beside a kidney and bladder illustration',

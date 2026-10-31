@@ -40,7 +40,7 @@ export default function Contact() {
         text="Submit an enquiry and our team will contact you to confirm availability."
         image={{
           src: '/images/banner-services-2000.webp',
-          srcSet: '/images/banner-services-1000.webp 1000w, /images/banner-services-2000.webp 2000w',
+          srcSet: '/images/banner-services-800.webp 800w, /images/banner-services-1000.webp 1000w, /images/banner-services-2000.webp 2000w',
           width: 2000,
           height: 750,
           alt: 'Doctor explaining a kidney model to a patient in a bright clinic',
