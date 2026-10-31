@@ -1,0 +1,105 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.full {
+  width: 100%;
+}
+
+.white {
+  background: var(--color-white);
+  color: var(--color-ink);
+  padding-left: 8px;
+}
+
+.green {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.ghost {
+  background: rgba(3, 21, 38, 0.32);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #fff;
+  flex-shrink: 0;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.roll {
+  position: relative;
+  display: block;
+  height: 24px;
+  overflow: hidden;
+}
+
+.rollText {
+  display: block;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.rollClone {
+  position: absolute;
+  inset: 100% 0 auto 0;
+  text-align: center;
+}
+
+.button:hover .rollText,
+.button:focus-visible .rollText {
+  transform: translateY(-100%);
+}
+
+.button:hover:not(:disabled) .icon {
+  transform: rotate(-12deg) scale(1.06);
+}
+
+.white:hover {
+  background: #f1f6f3;
+}
+
+.green:hover:not(:disabled) {
+  background: var(--color-accent-deep);
+}
+
+.ghost:hover {
+  background: rgba(3, 21, 38, 0.5);
+}
+
+@media (max-width: 809px) {
+  .button {
+    min-height: 48px;
+  }
+}

@@ -1,0 +1,41 @@
+﻿# Dr. M. Bagavathi Vinuthi
+
+React + Vite site (CSS modules), structured like the WoodNest project.
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build
+npm run preview
+```
+
+## Pages
+
+/ (home), /about, /services and /services/:slug, /conditions and /conditions/:slug, /articles and /articles/:slug, /contact. Detail page copy is in `src/data/details.js`.
+
+Theme: deep navy and blue with cyan glow and an amber accent (from the kidney imagery). Colours are tokens in `src/global.css`.
+
+## Structure
+
+- `src/data/site.js` holds all copy. Edit text here, not in components.
+- `src/components/` shared pieces: `Navbar`, `Button`, `Art`, `DoctorPortrait`, `Reveal`, `SectionLabel`.
+- `src/Pages/Home/Components/<Section>/` one folder per section, each with its own `.module.css`.
+- `src/lib/` smooth scroll, scroll helper, form submit.
+
+## SEO
+
+The build prerenders every page to static HTML (
+pm run build). Set your live address so canonical URLs, sitemap.xml and robots.txt are generated:
+
+```bash
+SITE_URL=https://your-domain.com npm run build
+```
+
+## Before launch
+
+1. Replace the vector portrait in `DoctorPortrait.jsx` with a transparent WebP of Dr. Vinuthi.
+2. Set `VITE_APPOINTMENT_ENDPOINT` (Formspree, Getform or an own API). Without it the form validates and shows success but does not send anything.
+3. Confirm with the doctor: registered qualifications, hospital name ("MG Hospital" or "MG Hospitals"), consultation hours, phone number, which procedures are offered (RIRS, laser lithotripsy, ureteroscopy), and review the FAQ answers.
+4. Add genuine patient testimonials only with consent. The "Care Journey" section stands in until then.
+
+

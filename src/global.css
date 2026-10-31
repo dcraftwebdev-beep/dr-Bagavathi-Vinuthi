@@ -1,0 +1,164 @@
+/* ================================================================
+   GLOBAL DESIGN SYSTEM
+   Fonts · Colors · Spacing · Radius · Type scale · Reset
+   ================================================================ */
+
+:root {
+  --font-sans: 'Inter', 'Inter Display', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-ink: #0a1824;
+  --color-grey: #46566a;
+  --color-grey-soft: #c3d3e2;
+  --color-white: #ffffff;
+  --color-card: #e8f1f8;
+  --color-card-inner: #f8fbff;
+  --color-dark: #04182b;
+  --color-accent: #0b66b2;
+  --color-amber: #ff9a3d;
+  --color-cyan: #5cc8f2;
+  --color-navy: #031526;
+  --color-accent-deep: #084a82;
+
+  --section-x: clamp(1.25rem, 3.9vw, 3.5rem);
+  --section-y: clamp(4rem, 8.4vw, 7.5rem);
+  --frame: clamp(0.5rem, 1.1vw, 1rem);
+
+  --radius-card: 20px;
+  --radius-inner: 16px;
+  --radius-pill: 90px;
+  --radius-frame: 32px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-offset: 6.5rem;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--nav-offset);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  background: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 500;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+p {
+  color: var(--color-grey);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-ink);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.skipLink:focus {
+  transform: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

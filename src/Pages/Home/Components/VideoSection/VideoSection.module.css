@@ -1,0 +1,95 @@
+.section {
+  padding: 0 var(--section-x) var(--section-y);
+}
+
+.card {
+  position: relative;
+  max-width: 1313px;
+  margin: 0 auto;
+  aspect-ratio: 1313 / 560;
+  min-height: 300px;
+  overflow: hidden;
+  background: #04182b;
+  border-radius: 24px;
+  isolation: isolate;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+video.media {
+  z-index: 0;
+  background: #000;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(8, 72, 140, 0.92) 0%, rgba(8, 72, 140, 0.55) 26%, rgba(8, 72, 140, 0) 58%);
+}
+
+.play {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 0.3s var(--ease-out),
+    transform 0.4s var(--ease-out);
+}
+
+.play svg {
+  margin-left: 4px;
+}
+
+.play:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.caption {
+  position: absolute;
+  left: clamp(1.25rem, 3vw, 2.5rem);
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  bottom: clamp(1.25rem, 2.5vw, 2rem);
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 28px;
+  color: #fff;
+}
+
+@media (max-width: 809px) {
+  .card {
+    aspect-ratio: auto;
+    min-height: 420px;
+    border-radius: 20px;
+  }
+
+  .play {
+    top: 38%;
+    width: 72px;
+    height: 72px;
+  }
+
+  .caption {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

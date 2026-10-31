@@ -1,0 +1,207 @@
+.philosophy {
+  display: grid;
+  grid-template-columns: minmax(0, 520fr) minmax(0, 720fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  max-width: 1313px;
+  margin: 0 auto;
+  padding: var(--section-y) var(--section-x) 0;
+}
+
+.portrait {
+  position: relative;
+  aspect-ratio: 1 / 1.1;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.portraitImg {
+  position: absolute;
+  inset: 0;
+}
+
+.glass {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+  font-size: 15px;
+  line-height: 22px;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(6, 40, 92, 0.74);
+  border-radius: 16px;
+}
+
+.glass strong {
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.lead {
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.text {
+  font-size: 18px;
+  line-height: 30px;
+}
+
+.credentials,
+.approach {
+  padding: var(--section-y) var(--section-x) 0;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  max-width: 1313px;
+  margin: 0 auto;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 800px);
+  gap: 24px;
+}
+
+.heading {
+  font-size: clamp(1.75rem, 3.34vw, 3rem);
+  line-height: 1.17;
+  letter-spacing: -0.01em;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px;
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+}
+
+.card {
+  padding: clamp(1.5rem, 2.8vw, 2.5rem);
+  background: var(--color-card-inner);
+  border-radius: var(--radius-inner);
+}
+
+.cardTitle {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  letter-spacing: -0.01em;
+}
+
+.cardText {
+  margin: 12px 0 24px;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.items li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  font-size: 17px;
+  color: var(--color-ink);
+  background: var(--color-card);
+  border-radius: 12px;
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: #fff;
+  background: var(--color-accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.approach {
+  padding-bottom: var(--section-y);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px;
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 300px;
+  padding: 28px;
+  background: var(--color-card-inner);
+  border-radius: var(--radius-inner);
+}
+
+.num {
+  margin-bottom: auto;
+  font-size: 24px;
+  color: var(--color-accent);
+}
+
+.stepTitle {
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.stepText {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (max-width: 1199px) {
+  .philosophy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portrait {
+    aspect-ratio: 4 / 3;
+  }
+
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 809px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
