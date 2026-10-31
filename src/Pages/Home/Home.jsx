@@ -11,7 +11,10 @@ import FAQ from './Components/FAQ/FAQ.jsx'
 import usePageMeta from '../../lib/usePageMeta.js'
 
 export default function Home() {
-  usePageMeta('Dr. M. Bagavathi Vinuthi | Urologist & Urogynecologist, Thanjavur')
+  usePageMeta(
+    'Dr. M. Bagavathi Vinuthi | Urologist, Thanjavur',
+    'Consultant Urologist and Urogynecologist (MS, MCh) at MG Hospital, Thanjavur. Kidney stones, recurrent UTIs, urinary incontinence and female pelvic health care.',
+  )
 
   return (
     <>

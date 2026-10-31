@@ -29,7 +29,11 @@ for (const route of routes) {
   }
   if (site) {
     const url = `${site}${route === '/' ? '/' : route}`
-    page = page.replace('</head>', `    <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n  </head>`)
+    page = page.replace('</head>', `    <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />
+    <meta property="og:image" content="${site}/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="${site}/images/og-image.jpg" />\n  </head>`)
   }
   const file = route === '/' ? path.join(dist, 'index.html') : path.join(dist, route, 'index.html')
   fs.mkdirSync(path.dirname(file), { recursive: true })
