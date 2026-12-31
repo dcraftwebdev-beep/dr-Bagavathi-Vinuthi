@@ -12,7 +12,7 @@ const row = (label, value) => `
 </tr>`
 
 const button = (href, label, filled) => `
-<a href="${href}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 22px;border-radius:40px;border:1px solid #0b66b2;font-family:${FONT};font-size:15px;font-weight:600;text-decoration:none;background:${filled ? '#0b66b2' : '#ffffff'};color:${filled ? '#ffffff' : '#0b66b2'}">${label}</a>`
+<a href="${href}" style="display:block;padding:10px 6px;text-align:center;white-space:nowrap;border-radius:40px;border:1px solid #0b66b2;font-family:${FONT};font-size:15px;font-weight:600;text-decoration:none;background:${filled ? '#0b66b2' : '#ffffff'};color:${filled ? '#ffffff' : '#0b66b2'}">${label}</a>`
 
 export function appointmentEmail({ name, email, phone, time, message }) {
   const safe = {
@@ -52,7 +52,10 @@ export function appointmentEmail({ name, email, phone, time, message }) {
       </table>
     </td></tr>
     <tr><td style="padding:14px 18px 6px">
-      ${button(`tel:${tel}`, 'Call patient', true)}${button(`mailto:${safe.email}?subject=${encodeURIComponent('Your appointment enquiry')}`, 'Reply by email', false)}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:360px"><tr>
+        <td width="50%" style="padding:0 5px 8px 0">${button(`tel:${tel}`, 'Call patient', true)}</td>
+        <td width="50%" style="padding:0 0 8px 5px">${button(`mailto:${safe.email}?subject=${encodeURIComponent('Your appointment enquiry')}`, 'Reply by email', false)}</td>
+      </tr></table>
     </td></tr>
     <tr><td style="padding:10px 18px 14px;border-top:1px solid #e3edf5;font-family:${FONT};font-size:12px;line-height:18px;color:#5b6b7d">
       Sent from the appointment form at <a href="${SITE}" style="color:#0b66b2">drbagavathivinuthiuro.com</a>. Contains patient information.
