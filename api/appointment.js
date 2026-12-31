@@ -1,6 +1,8 @@
 // Vercel serverless function: emails an appointment enquiry through Resend.
 // Environment variables: RESEND_API_KEY, APPOINTMENT_TO, APPOINTMENT_FROM (optional).
 
+import { appointmentEmail } from './_email.js'
+
 const clean = (value, max = 200) => (typeof value === 'string' ? value.trim().slice(0, max) : '')
 
 export default async function handler(req, res) {
@@ -37,6 +39,7 @@ export default async function handler(req, res) {
       to: APPOINTMENT_TO.split(',').map((address) => address.trim()),
       reply_to: email,
       subject: `New appointment enquiry from ${name}`,
+      html: appointmentEmail({ name, email, phone, time, message }),
       text: [
         `Full name: ${name}`,
         `Email: ${email}`,
