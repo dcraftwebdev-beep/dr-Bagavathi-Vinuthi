@@ -9,7 +9,7 @@ import { appointment, doctor } from '../../../../data/site.js'
 import { submitAppointment } from '../../../../lib/submitAppointment.js'
 import styles from './Appointment.module.css'
 
-const empty = { name: '', email: '', phone: '', time: '', message: '' }
+const empty = { name: '', email: '', phone: '', time: '', message: '', botcheck: '' }
 
 function validate(values) {
   const errors = {}
@@ -161,6 +161,17 @@ export default function Appointment({ showHead = true }) {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                     >
+                      {/* Hidden from people. Spam bots fill it and the server drops the message. */}
+                      <input
+                        type="text"
+                        name="botcheck"
+                        value={values.botcheck}
+                        onChange={update}
+                        className={styles.trap}
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                      />
                       <div className={styles.row}>
                         <Field id="appt-name" label="Full name" error={errors.name}>
                           <input type="text" autoComplete="name" {...fieldProps('name')} />

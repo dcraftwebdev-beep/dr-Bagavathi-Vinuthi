@@ -1,18 +1,10 @@
-// Set VITE_APPOINTMENT_ENDPOINT to a form backend (Formspree, Getform, own API).
-// Without it the form validates and shows success but sends nothing.
-const endpoint = import.meta.env.VITE_APPOINTMENT_ENDPOINT
-
+// The server function in api/appointment.js sends the email, so no key reaches the browser.
 export async function submitAppointment(values) {
-  if (!endpoint) {
-    await new Promise((resolve) => setTimeout(resolve, 700))
-    return { ok: true }
-  }
-
-  const response = await fetch(endpoint, {
+  const response = await fetch('/api/appointment', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify(values),
   })
-  if (!response.ok) throw new Error('Request failed')
-  return { ok: true }
+  const result = await response.json().catch(() => ({}))
+  if (!response.ok || !result.ok) throw new Error('Request failed')
 }

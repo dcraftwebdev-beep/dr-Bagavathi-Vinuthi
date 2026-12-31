@@ -34,7 +34,7 @@ SITE_URL=https://your-domain.com npm run build
 ## Before launch
 
 1. Replace the vector portrait in `DoctorPortrait.jsx` with a transparent WebP of Dr. Vinuthi.
-2. Set `VITE_APPOINTMENT_ENDPOINT` (Formspree, Getform or an own API). Without it the form validates and shows success but does not send anything.
+2. Appointment emails use Resend (`api/appointment.js`, runs on Vercel). In the host settings add `RESEND_API_KEY`, `APPOINTMENT_TO` (receiving inbox) and `APPOINTMENT_FROM` (an address on a domain verified in Resend), then redeploy. Use `vercel dev` to test locally.
 3. Confirm with the doctor: registered qualifications, hospital name ("MG Hospital" or "MG Hospitals"), consultation hours, phone number, which procedures are offered (RIRS, laser lithotripsy, ureteroscopy), and review the FAQ answers.
 4. Add genuine patient testimonials only with consent. The "Care Journey" section stands in until then.
 
