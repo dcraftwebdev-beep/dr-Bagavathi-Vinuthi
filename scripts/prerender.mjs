@@ -1,5 +1,5 @@
 // Renders every route to static HTML after `vite build` and `vite build --ssr`.
-// Set SITE_URL (for example https://www.example.com) to add canonical URLs and sitemap.xml.
+// SITE_URL can override the live address used in canonical URLs and sitemap.xml.
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 const root = path.resolve(import.meta.dirname, '..')
 const dist = path.join(root, 'dist')
 const ssrDir = path.join(root, 'dist-ssr')
-const site = (process.env.SITE_URL ?? '').replace(/\/$/, '')
+const site = (process.env.SITE_URL || 'https://www.drbagavathivinuthiuro.com').replace(/\/$/, '')
 
 const { render, routes } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
 

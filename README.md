@@ -1,4 +1,4 @@
-﻿# Dr. M. Bagavathi Vinuthi
+# Dr. M. Bagavathi Vinuthi
 
 React + Vite site (CSS modules), structured like the WoodNest project.
 
@@ -24,16 +24,11 @@ Theme: deep navy and blue with cyan glow and an amber accent (from the kidney im
 
 ## SEO
 
-The build prerenders every page to static HTML (
-pm run build). Set your live address so canonical URLs, sitemap.xml and robots.txt are generated:
-
-```bash
-SITE_URL=https://your-domain.com npm run build
-```
+The build saves every page as static HTML with its own title, description, canonical URL and share image, and writes sitemap.xml and robots.txt. The live address is set in `scripts/prerender.mjs`; the `SITE_URL` variable overrides it.
 
 ## Before launch
 
-1. Replace the vector portrait in `DoctorPortrait.jsx` with a transparent WebP of Dr. Vinuthi.
+1. Doctor photo: save it as `source-images/dr-vinuthi.jpg` and run `npm run portraits`.
 2. Appointment emails use Resend (`api/appointment.js`, runs on Vercel). In the host settings add `RESEND_API_KEY`, `APPOINTMENT_TO` (receiving inbox) and `APPOINTMENT_FROM` (an address on a domain verified in Resend), then redeploy. Use `vercel dev` to test locally.
 3. Confirm with the doctor: registered qualifications, hospital name ("MG Hospital" or "MG Hospitals"), consultation hours, phone number, which procedures are offered (RIRS, laser lithotripsy, ureteroscopy), and review the FAQ answers.
 4. Add genuine patient testimonials only with consent. The "Care Journey" section stands in until then.
